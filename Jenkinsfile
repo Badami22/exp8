@@ -16,7 +16,7 @@ pipeline {
             steps {
                 echo 'Checking Python version...'
                 bat '''
-                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version
+                "C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version
                 '''
             }
         }
