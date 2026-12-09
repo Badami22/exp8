@@ -1,11 +1,9 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\student\\AppData\\Local\\Python\\bin\\python.exe"
     }
 
     stages {
@@ -17,9 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"%PYTHON%" --version'
-                bat '"%PYTHON%" -m pip install -r requirements.txt'
-                bat '"%PYTHON%" app.py'
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe --version'
             }
         }
 
@@ -32,7 +28,7 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+                  }
         }
     }
 
