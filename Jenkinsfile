@@ -1,40 +1,56 @@
+
 pipeline {
     agent any
 
-    environment {
-        REGISTRY = "localhost:5000"
-        IMAGE_NAME = "abh-app"
-    }
-
     stages {
-        stage('1. Checkout Code') {
+
+        stage('Git Checkout') {
             steps {
-                checkout scm
+                echo 'Checking out source code...'
+                git branch: 'main',
+                    url: 'https://github.com/Badami22/exp8'
             }
         }
 
-        stage('2. Application Build & Test') {
+        stage('Check Python Installation') {
             steps {
-               'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
+                echo 'Checking Python version...'
+                bat '''
+                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" --version
+                '''
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
+        stage('Install Dependencies') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                echo 'Installing Python dependencies...'
+                bat '''
+                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pip install --upgrade pip
+                '''
             }
         }
 
-        stage('4. Push Image to Registry') {
+        stage('Run Python Program') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                  }
+                echo 'Executing Python program...'
+                bat '''
+                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" exp8.py
+                '''
+            }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo 'BUILD SUCCESSFUL!'
+        }
+
+        failure {
+            echo 'BUILD FAILED! Check Console Output.'
+        }
+
+        always {
+            echo 'Jenkins Pipeline Execution Completed.'
         }
     }
 }
