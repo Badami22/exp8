@@ -7,35 +7,28 @@ pipeline {
         stage('Git Checkout') {
             steps {
                 echo 'Checking out source code...'
-                git branch: 'main',
-                    url: 'https://github.com/Badami22/exp8'
+                checkout scm
             }
         }
 
         stage('Check Python Installation') {
             steps {
                 echo 'Checking Python version...'
-                bat '''
-                "C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe" --version
-                '''
+                bat 'py --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
                 echo 'Installing Python dependencies...'
-                bat '''
-                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pip install --upgrade pip
-                '''
+                bat 'py -m pip install --upgrade pip'
             }
         }
 
         stage('Run Python Program') {
             steps {
                 echo 'Executing Python program...'
-                bat '''
-                "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" exp8.py
-                '''
+                bat 'py exp8.py'
             }
         }
     }
