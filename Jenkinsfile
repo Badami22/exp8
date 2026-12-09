@@ -1,49 +1,40 @@
-
 pipeline {
     agent any
 
-    stages {
+    environment {
+        REGISTRY = "localhost:5000"
+        IMAGE_NAME = "abh-app"
+    }
 
-        stage('Git Checkout') {
+    stages {
+        stage('1. Checkout Code') {
             steps {
-                echo 'Checking out source code...'
                 checkout scm
             }
         }
 
-        stage('Check Python Installation') {
+        stage('2. Application Build & Test') {
             steps {
-                echo 'Checking Python version...'
-                bat 'py --version'
+               bat 'C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python314\\python.exe'
             }
         }
 
-        stage('Install Dependencies') {
+        stage('3. Build & Tag Docker Image') {
             steps {
-                echo 'Installing Python dependencies...'
-                bat 'py -m pip install --upgrade pip'
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
-        stage('Run Python Program') {
+        stage('4. Push Image to Registry') {
             steps {
-                echo 'Executing Python program...'
-                bat 'py exp8.py'
-            }
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
         }
     }
 
     post {
         success {
-            echo 'BUILD SUCCESSFUL!'
-        }
-
-        failure {
-            echo 'BUILD FAILED! Check Console Output.'
-        }
-
-        always {
-            echo 'Jenkins Pipeline Execution Completed.'
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
